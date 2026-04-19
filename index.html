@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dakon Online – Permainan Tradisional</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ TUTORIAL MODAL ============ -->
+  <div id="tutorial-overlay">
+    <div class="tutorial-card">
+      <button class="close-tut" onclick="closeTutorial()">✕</button>
+      <h2>📖 Cara Main Dakon</h2>
+
+      <div class="tut-section">
+        <h3>🗺️ Papan Permainan</h3>
+        <div class="board-diagram">
+          <div class="bd-main">
+            <div class="bd-store">Lumbung Teman</div>
+            <div class="bd-holes-mid">
+              <div class="bd-row">
+                <div class="bd-hole">6</div><div class="bd-hole">5</div><div class="bd-hole">4</div>
+                <div class="bd-hole">3</div><div class="bd-hole">2</div><div class="bd-hole">1</div>
+              </div>
+              <div class="bd-label" style="font-size:.6rem;color:var(--stone-light);">
+                ↑ Baris Teman &nbsp;·&nbsp; Baris Kamu ↓
+              </div>
+              <div class="bd-row">
+                <div class="bd-hole">1</div><div class="bd-hole">2</div><div class="bd-hole">3</div>
+                <div class="bd-hole">4</div><div class="bd-hole">5</div><div class="bd-hole">6</div>
+              </div>
+            </div>
+            <div class="bd-store">Lumbung Kamu</div>
+          </div>
+          <div class="bd-label">Tiap lubang mulai dengan 7 biji · Total 98 biji</div>
+        </div>
+      </div>
+
+      <div class="tut-section">
+        <h3>🎯 Tujuan</h3>
+        <p>
+          Kumpulkan biji sebanyak mungkin ke <strong style="color:var(--gold)">lumbungmu (kanan)</strong>.
+          Siapa yang punya biji terbanyak di lumbung saat permainan berakhir — dialah pemenangnya!
+        </p>
+      </div>
+
+      <div class="tut-section">
+        <h3>⚙️ Cara Bermain Giliran per Giliran</h3>
+        <div class="rule-card">
+          <div class="rule-icon">☝️</div>
+          <div class="rule-title">1. Pilih Lubang</div>
+          <p>Klik salah satu lubang di <strong>barismu (bawah)</strong> yang berisi biji. Biji di lubang itu akan diambil semua.</p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon">🔄</div>
+          <div class="rule-title">2. Sebar Biji Berlawanan Jarum Jam</div>
+          <p>
+            Biji disebarkan <strong>satu per satu</strong> ke setiap lubang berikutnya.
+            Urutannya: lubang kamu → <strong style="color:var(--gold)">lumbungmu</strong> → lubang teman → kembali ke lubangmu.
+            Lumbung lawan <strong>dilewati</strong>.
+          </p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon">⭐</div>
+          <div class="rule-title">3. Bonus: Giliran Lagi!</div>
+          <p>
+            Kalau biji <strong>terakhir</strong> jatuh tepat di <strong style="color:var(--gold)">lumbungmu</strong> —
+            kamu dapat giliran tambahan!
+          </p>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon">⚡</div>
+          <div class="rule-title">4. Tangkap Biji Lawan!</div>
+          <p>
+            Kalau biji terakhir jatuh di <strong>lubang kosong di barismu</strong> dan lubang di
+            <strong>seberangnya (baris teman) berisi biji</strong> — semua biji di kedua lubang itu masuk ke lumbungmu!
+          </p>
+        </div>
+      </div>
+
+      <div class="tut-section">
+        <h3>🏁 Akhir Permainan</h3>
+        <p>
+          Permainan berakhir ketika <strong style="color:var(--cream)">semua lubang salah satu pemain kosong</strong>.
+          Semua sisa biji di lubang pemain lain langsung masuk ke lumbung masing-masing.
+        </p>
+      </div>
+
+      <div class="tut-section">
+        <h3>💡 Tips Strategi</h3>
+        <ul>
+          <li><strong>Hitung biji</strong> agar biji terakhir masuk lumbung → bonus giliran.</li>
+          <li><strong>Kosongkan lubang strategis</strong> untuk jebak lawan.</li>
+          <li><strong>Waspadai tangkapan</strong> di depan lubang lawan yang penuh.</li>
+          <li><strong>Jaga distribusi biji</strong> agar tetap fleksibel.</li>
+        </ul>
+      </div>
+
+      <button class="btn full" onclick="closeTutorial()" style="margin-top:6px;">
+        ✅ Mengerti, Siap Main!
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <div class="top-bar">
+    <h1>♟ DAKON</h1>
+    <button class="help-btn" onclick="openTutorial()" title="Tutorial & Peraturan">?</button>
+  </div>
+  <p class="subtitle">Permainan Tradisional Nusantara · Online Multiplayer</p>
+
+  <!-- ============ LOBBY ============ -->
+  <div id="lobby">
+    <h2>Pilih Mode Bermain</h2>
+    <div class="mode-btns">
+      <button class="mode-btn" id="btn-host" onclick="selectMode('host')">
+        <span class="icon">🎮</span><strong>Buat Ruangan</strong><br><small>Bagikan kode ke teman</small>
+      </button>
+      <button class="mode-btn" id="btn-join" onclick="selectMode('join')">
+        <span class="icon">🔗</span><strong>Gabung</strong><br><small>Kode dari teman</small>
+      </button>
+      <button class="mode-btn" id="btn-bot" onclick="selectMode('bot')">
+        <span class="icon">🤖</span><strong>vs Bot</strong><br><small>Latihan offline</small>
+      </button>
+    </div>
+
+    <div id="connect-panel">
+      <div id="panel-host" style="display:none">
+        <p class="step-label">1. Klik tombol untuk buat kode undangan:</p>
+        <button class="btn full" onclick="createOffer()">🚀 Buat Kode Ruangan</button>
+        <div id="offer-area" style="display:none;margin-top:11px">
+          <p class="step-label">
+            2. Salin & kirim kode ini ke teman:
+            <button class="copy-btn" onclick="copyText('offer-code')">📋 Copy</button>
+          </p>
+          <textarea id="offer-code" readonly></textarea>
+          <div class="divider">tunggu teman kirim kode balik</div>
+          <p class="step-label">3. Paste kode balasan dari teman:</p>
+          <textarea id="answer-input" placeholder="Paste kode dari teman di sini..."></textarea>
+          <button class="btn full" onclick="acceptAnswer()">✅ Sambungkan</button>
+        </div>
+      </div>
+
+      <div id="panel-join" style="display:none">
+        <p class="step-label">1. Paste kode undangan dari teman:</p>
+        <textarea id="offer-input" placeholder="Paste kode dari teman di sini..."></textarea>
+        <button class="btn full" onclick="createAnswer()">🔗 Buat Kode Balasan</button>
+        <div id="answer-area" style="display:none;margin-top:11px">
+          <p class="step-label">
+            2. Salin & kirim kode ini balik ke teman:
+            <button class="copy-btn" onclick="copyText('answer-code')">📋 Copy</button>
+          </p>
+          <textarea id="answer-code" readonly></textarea>
+          <p style="margin-top:8px;font-size:.76rem;color:var(--stone-light);">
+            Menunggu teman menerima koneksi...
+          </p>
+        </div>
+      </div>
+
+      <div id="panel-bot" style="display:none">
+        <p style="font-size:.82rem;color:var(--stone-light);margin-bottom:13px;">
+          Mode offline melawan bot dengan strategi dasar.
+        </p>
+        <button class="btn full green" onclick="startBotGame()">▶ Mulai Bermain</button>
+      </div>
+    </div>
+
+    <div id="status-msg"></div>
+    <div style="margin-top:13px;padding-top:11px;border-top:1px solid var(--wood-mid)">
+      <small>
+        💡 Belum tahu cara main?
+        <button class="copy-btn" style="color:var(--gold-light)" onclick="openTutorial()">
+          Lihat Tutorial →
+        </button>
+      </small>
+    </div>
+  </div>
+
+  <!-- ============ GAME ============ -->
+  <div id="game">
+    <div class="game-topbar">
+      <div class="scoreboard">
+        <div class="player-score" id="score-p2">
+          <div class="name" id="name-p2">Teman</div>
+          <div class="score-val" id="val-p2">0</div>
+        </div>
+        <div id="turn-indicator">—</div>
+        <div class="player-score" id="score-p1">
+          <div class="name" id="name-p1">Kamu</div>
+          <div class="score-val" id="val-p1">0</div>
+        </div>
+      </div>
+      <button class="help-btn" onclick="openTutorial()" style="margin-left:10px;flex-shrink:0;" title="Tutorial">?</button>
+    </div>
+
+    <div class="board-wrap" id="board-wrap">
+      <div class="board-inner">
+        <div class="store" id="store-p2">
+          <div class="store-label">Lumbung<br />Teman</div>
+          <div class="store-count" id="store-count-p2">0</div>
+          <div class="seeds-display" id="store-seeds-p2"></div>
+        </div>
+
+        <div class="holes-area">
+          <div class="holes-row" id="row-p2"></div>
+          <div class="holes-row" id="row-p1"></div>
+        </div>
+
+        <div class="store mine" id="store-p1">
+          <div class="store-label">Lumbung<br />Kamu</div>
+          <div class="store-count" id="store-count-p1">0</div>
+          <div class="seeds-display" id="store-seeds-p1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-log"><p>Permainan dimulai...</p></div>
+  </div>
+
+  <!-- ============ GAME OVER ============ -->
+  <div id="gameover">
+    <div class="gameover-card">
+      <div class="trophy" id="go-trophy">🏆</div>
+      <h2 id="go-title">Selesai!</h2>
+      <p id="go-detail">—</p>
+  
+      <div class="gameover-actions">
+        <button class="btn" onclick="resetGame()">🔄 Main Lagi</button>
+        <button class="btn secondary" onclick="backToMainMenu()">🏠 Menu Utama</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
